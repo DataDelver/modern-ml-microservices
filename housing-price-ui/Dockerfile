@@ -15,6 +15,14 @@ ENV UV_NO_DEV=1
 # Copy from the cache instead of linking since it's a mounted volume
 ENV UV_LINK_MODE=copy
 
+# Copy the providers workspace package into the build context.
+# It is mounted from the project root additional context so that the
+# editable workspace dependency can be installed and imported at runtime.
+# Tests are excluded from the image.
+RUN --mount=type=bind,source=providers,target=/providers,from=project_root \
+    cp -r /providers /app/providers && \
+    rm -rf /app/providers/tests /app/providers/.pytest_cache
+
 # Install the project's dependencies using the lockfile and settings
 RUN --mount=type=cache,target=/root/.cache/uv \
     --mount=type=bind,source=uv.lock,target=uv.lock,from=project_root \

@@ -164,13 +164,16 @@ modern-ml-microservices/
 ├── compose.yaml                      # Docker Compose orchestration
 ├── justfile                          # Task runner commands
 ├── pyproject.toml                    # Root workspace configuration
+├── providers/                        # Shared workspace library (view models + HTTP providers)
+│   ├── src/providers/
+│   │   ├── view/                     # Shared request/response view models
+│   │   └── provider/                 # Shared HTTP providers (OrchestratorClient, MLFlowModelProvider)
+│   └── tests/
 ├── housing-price-ui/                 # Streamlit web UI service
 │   ├── src/
 │   │   ├── main.py                   # Streamlit entry point
 │   │   ├── ui/                       # Streamlit app components
-│   │   ├── client/                   # HTTP client for orchestrator API
 │   │   ├── config/                   # UI configuration and settings
-│   │   └── models/                   # Pydantic request/response models
 │   ├── samples/                      # Sample data for UI exploration
 │   └── tests/
 │       └── unit/                     # Unit tests
@@ -178,8 +181,7 @@ modern-ml-microservices/
 │   ├── src/
 │   │   ├── main.py                   # FastAPI app and endpoints
 │   │   ├── service/                  # Business logic layer
-│   │   ├── provider/                 # Data access layer (MLflow client)
-│   │   └── shared/                   # Config, DTOs, request/response views
+│   │   └── shared/                   # Config, DTOs
 │   └── tests/
 │       ├── unit/                     # Unit tests
 │       └── integration/              # Integration tests

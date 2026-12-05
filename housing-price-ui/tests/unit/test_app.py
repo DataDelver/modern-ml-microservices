@@ -100,7 +100,7 @@ class TestPredictPrice:
     async def test_predict_price_returns_response(self):
         from unittest.mock import AsyncMock, patch
 
-        from models.prediction_models import PricePredictionResponse
+        from providers.view import PricePredictionResponse
         from ui.app import predict_price
 
         samples = load_samples()

@@ -7,8 +7,8 @@ from pathlib import Path
 import streamlit as st
 
 from config.settings import UIConfigSettings
-from client.orchestrator_client import OrchestratorClient
-from models.prediction_models import (
+from providers.provider import OrchestratorClient
+from providers.view import (
     PricePredictionRequest,
     PricePredictionResponse,
 )

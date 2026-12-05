@@ -1,4 +1,4 @@
-from models.prediction_models import (
+from providers.view import (
     PricePredictionRequest,
     PricePredictionBatchRequest,
     PricePredictionResponse,

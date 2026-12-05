@@ -2,8 +2,8 @@ import pytest
 import httpx
 from unittest.mock import AsyncMock, patch
 
-from client.orchestrator_client import OrchestratorClient
-from models.prediction_models import (
+from providers.provider import OrchestratorClient
+from providers.view import (
     PricePredictionRequest,
     PricePredictionBatchRequest,
     PricePredictionResponse,

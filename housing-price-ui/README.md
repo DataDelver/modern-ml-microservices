@@ -30,12 +30,15 @@ uv run streamlit run src/main.py --server.port 8501
 ### Docker
 
 ```bash
-# Build
-docker build --build-arg project_root=. -t housing-price-ui .
+# Build (from the housing-price-ui directory; the project_root additional context provides the
+# shared `providers` package and the root lockfile)
+docker build --build-context project_root=.. -t housing-price-ui .
 
 # Run
 docker run -p 8501:8501 -e ORCHESTRATOR_URL=http://host.docker.internal:8000 housing-price-ui
 ```
+
+The same context is used by `compose.yaml` (`additional_contexts: project_root: .`).
 
 ## Project Structure
 
@@ -44,28 +47,24 @@ housing-price-ui/
 ├── src/
 │   ├── config/
 │   │   └── settings.py      # Pydantic settings (env-based config)
-│   ├── client/
-│   │   └── orchestrator_client.py  # Async HTTP client for orchestrator
-│   ├── models/
-│   │   └── prediction_models.py    # Pydantic request/response models
 │   ├── ui/
 │   │   └── app.py         # Streamlit UI with form and prediction logic
 │   └── main.py            # Entry point
 ├── tests/
-│   ├── unit/
-│   │   ├── test_app.py
-│   │   ├── test_orchestrator_client.py
-│   │   ├── test_prediction_models.py
-│   │   └── test_settings.py
-│   └── integration/
+│   └── unit/
+│       ├── test_app.py
+│       └── test_settings.py
 ├── Dockerfile
 ├── pyproject.toml
 └── README.md
 ```
 
+The Pydantic view models and the `OrchestratorClient` are provided by the
+shared `providers` workspace package (see [`../providers/`](../providers/)).
+
 ## Architecture
 
-- **Models** ([prediction_models.py](src/models/prediction_models.py)) — Pydantic models mirroring the orchestrator's request/response schema with serialization aliases
+- **View models** (`providers.view`) — Pydantic request/response models shared with the orchestrator
+- **Client** (`providers.provider.OrchestratorClient`) — Async `httpx` client for single and batch predictions
 - **Config** ([settings.py](src/config/settings.py)) — Environment-based configuration via `pydantic-settings`
-- **Client** ([orchestrator_client.py](src/client/orchestrator_client.py)) — Async `httpx` client for single and batch predictions
 - **UI** ([app.py](src/ui/app.py)) — Streamlit form organized into expandable sections (Sales, Lot, Neighborhood, Structure, Exterior, Basement, Heating, Living Space, Garage, Porch)

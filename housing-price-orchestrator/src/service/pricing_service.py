@@ -1,5 +1,5 @@
-from provider.mlflow_model_provider import MLFlowModelProvider
-from shared.view.request_view import PricePredictionRequest, PricePredictionBatchRequest
+from providers.provider.mlflow_model_provider import MLFlowModelProvider
+from providers.view import PricePredictionRequest, PricePredictionBatchRequest
 from shared.dto.price_prediction import PricePrediction
 import pandas as pd
 
