@@ -3,8 +3,8 @@ import httpx
 import pytest
 from unittest.mock import AsyncMock, MagicMock
 
-from provider.mlflow_model_provider import MLFlowModelProvider
-from shared.view.mlflow_view import MLFlowPredictionsView
+from providers.provider import MLFlowModelProvider
+from providers.view import MLFlowPredictionsView
 
 
 @pytest.mark.asyncio

@@ -1,10 +1,10 @@
 import httpx
 
-from models.prediction_models import (
-    PricePredictionRequest,
+from providers.view.housing_price import (
     PricePredictionBatchRequest,
-    PricePredictionResponse,
     PricePredictionBatchResponse,
+    PricePredictionRequest,
+    PricePredictionResponse,
 )
 
 

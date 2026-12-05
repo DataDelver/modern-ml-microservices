@@ -1,7 +1,9 @@
 from typing import Optional
+
 import httpx
 import pandas as pd
-from shared.view.mlflow_view import MLFlowPredictionsView
+
+from providers.view.mlflow_view import MLFlowPredictionsView
 import json
 
 
@@ -36,7 +38,7 @@ class MLFlowModelProvider:
             data: The input data for the prediction.
 
         Returns:
-            A ModelPredictionsView containing the predictions.
+            A MLFlowPredictionsView containing the predictions.
 
         Raises:
             HTTPStatusError: If the prediction request fails.

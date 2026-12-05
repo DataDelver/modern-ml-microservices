@@ -23,13 +23,14 @@ These commands are available via `just`:
 ## Architecture and Directory Layout
 The project is organized into several main components:
 
+- `providers/`: Shared workspace library used by both `housing-price-ui` and `housing-price-orchestrator`.
+    - `src/providers/view`: Common view models (price prediction request/response, batch request/response, MLFlow predictions).
+    - `src/providers/provider`: Common HTTP providers (`OrchestratorClient` and `MLFlowModelProvider`).
 - `housing-price-orchestrator/`: The core service for orchestrating price predictions.
-    - `src/provider`: Handles interaction with MLFlow model providers.
     - `src/service`: Contains the primary business logic for pricing services.
     - `src/shared`: Common code shared across the orchestrator, including:
         - `config`: Configuration loading and management.
         - `dto`: Data Transfer Objects.
-        - `view`: Request/Response views.
     - `tests`: Unit and integration tests for the orchestrator service.
 - `housing-price-model/`: Contains the logic for building and serving the ML model.
 - `mlflow-server/`: Infrastructure for serving the MLFlow model.
