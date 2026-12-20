@@ -1,4 +1,4 @@
-from shared.data_model_base import ViewBase
+from providers.view.base import ViewBase
 from typing import Literal, Optional
 from pydantic import Field
 
@@ -67,8 +67,6 @@ class PricePredictionRequest(ViewBase):
         'Veend',
         'Veenker',
         'Whitstr',
-        'ClearCr',
-        'CollgCr',
     ] = Field(serialization_alias='Neighborhood')
     """Physical locations within Ames city limits"""
 
@@ -328,3 +326,20 @@ class PricePredictionBatchRequest(ViewBase):
 
     data: list[PricePredictionRequest]
     """List of housing data dictionaries to be used for predictions."""
+
+
+class PricePredictionResponse(ViewBase):
+    """View model for a single price prediction response."""
+
+    id: int = Field(ge=1)
+    """Unique identifier for the housing unit."""
+
+    predicted_price: float = Field(gt=0, serialization_alias='predictedPrice', validation_alias='predictedPrice')
+    """Predicted price of the housing unit."""
+
+
+class PricePredictionBatchResponse(ViewBase):
+    """View model for a batch price prediction response."""
+
+    predictions: list[PricePredictionResponse]
+    """List of predictions returned by the model."""

@@ -7,8 +7,8 @@ from pathlib import Path
 import streamlit as st
 
 from config.settings import UIConfigSettings
-from client.orchestrator_client import OrchestratorClient
-from models.prediction_models import (
+from providers.provider import HousingPriceProvider
+from providers.view import (
     PricePredictionRequest,
     PricePredictionResponse,
 )
@@ -125,7 +125,7 @@ def render_full_details(sample_data: dict):
 async def predict_price(request: PricePredictionRequest) -> PricePredictionResponse:
     """Create a client for this event loop, predict, and clean up."""
     settings = UIConfigSettings()
-    async with OrchestratorClient(base_url=settings.orchestrator_url) as client:
+    async with HousingPriceProvider(base_url=settings.orchestrator_url) as client:
         return await client.predict(request)
 
 

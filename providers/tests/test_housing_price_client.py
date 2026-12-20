@@ -2,8 +2,8 @@ import pytest
 import httpx
 from unittest.mock import AsyncMock, patch
 
-from client.orchestrator_client import OrchestratorClient
-from models.prediction_models import (
+from providers.provider import HousingPriceProvider
+from providers.view import (
     PricePredictionRequest,
     PricePredictionBatchRequest,
     PricePredictionResponse,
@@ -12,7 +12,7 @@ from models.prediction_models import (
 
 @pytest.fixture
 def client():
-    return OrchestratorClient(base_url='http://test:8000')
+    return HousingPriceProvider(base_url='http://test:8000')
 
 
 @pytest.fixture
@@ -82,7 +82,7 @@ def valid_request():
     )
 
 
-class TestOrchestratorClientPredict:
+class TestHousingPricePredict:
     async def test_predict_returns_response(self, client, valid_request):
         expected_response = PricePredictionResponse(id=1, predicted_price=250000.0)
         mock_response_data = expected_response.model_dump()
@@ -113,7 +113,7 @@ class TestOrchestratorClientPredict:
             assert '500' in str(exc_info.value)
 
 
-class TestOrchestratorClientPredictBatch:
+class TestHousingPricePredictBatch:
     async def test_predict_batch_returns_responses(self, client, valid_request):
         expected_responses = [
             PricePredictionResponse(id=1, predicted_price=250000.0),
@@ -138,14 +138,14 @@ class TestOrchestratorClientPredictBatch:
             mock_post.assert_awaited_once()
 
 
-class TestOrchestratorClientClose:
+class TestHousingPriceClose:
     async def test_aclose_calls_aclose(self, client):
         client._client.aclose = AsyncMock()
         await client.aclose()
         client._client.aclose.assert_awaited_once()
 
     async def test_async_context_manager_closes(self):
-        with patch.object(OrchestratorClient, 'aclose', new=AsyncMock()) as mock_aclose:
-            async with OrchestratorClient(base_url='http://test:8000'):
+        with patch.object(HousingPriceProvider, 'aclose', new=AsyncMock()) as mock_aclose:
+            async with HousingPriceProvider(base_url='http://test:8000'):
                 pass
             mock_aclose.assert_awaited_once()

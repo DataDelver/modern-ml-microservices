@@ -3,7 +3,7 @@ import pytest
 from pytest_mock import MockerFixture
 
 from service.pricing_service import PricingService
-from shared.view.request_view import PricePredictionRequest, PricePredictionBatchRequest
+from providers.view import PricePredictionRequest, PricePredictionBatchRequest
 from shared.dto.price_prediction import PricePrediction
 
 

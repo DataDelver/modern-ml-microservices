@@ -9,7 +9,11 @@ dependencies = [
     "httpx>=0.28.1",
     "pydantic>=2.10.0",
     "pydantic-settings>=2.10.1",
+    "providers>=0.1.0",
 ]
+
+[tool.uv.sources]
+providers = { workspace = true }
 
 [dependency-groups]
 dev = [

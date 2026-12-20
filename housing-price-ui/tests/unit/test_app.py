@@ -100,14 +100,14 @@ class TestPredictPrice:
     async def test_predict_price_returns_response(self):
         from unittest.mock import AsyncMock, patch
 
-        from models.prediction_models import PricePredictionResponse
+        from providers.view import PricePredictionResponse
         from ui.app import predict_price
 
         samples = load_samples()
         request = build_prediction_request(samples[0]['data'], request_id=samples[0]['id'])
         expected = PricePredictionResponse(id=samples[0]['id'], predicted_price=250000.0)
 
-        with patch('ui.app.OrchestratorClient') as mock_client_cls:
+        with patch('ui.app.HousingPriceProvider') as mock_client_cls:
             mock_client = mock_client_cls.return_value
             mock_client.__aenter__.return_value = mock_client
             mock_client.predict = AsyncMock(return_value=expected)

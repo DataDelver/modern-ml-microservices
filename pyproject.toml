@@ -9,7 +9,7 @@ dependencies = [
 ]
 
 [tool.uv.workspace]
-members = ["housing-price-model", "housing-price-orchestrator", "housing-price-ui"]
+members = ["providers", "housing-price-model", "housing-price-orchestrator", "housing-price-ui"]
 
 [tool.ruff]
 line-length = 120
@@ -22,10 +22,12 @@ convention = "google"
 
 [tool.pytest.ini_options]
 minversion = "6.0"
+asyncio_mode = "auto"
 pythonpath = [
     "housing-price-orchestrator/src"
 ]
 testpaths = [
+    "providers/tests",
     "housing-price-orchestrator/tests",
 ]
 python_files = [
