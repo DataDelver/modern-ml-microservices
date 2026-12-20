@@ -82,7 +82,7 @@ def valid_request():
     )
 
 
-class TestHousingPriceProviderPredict:
+class TestHousingPricePredict:
     async def test_predict_returns_response(self, client, valid_request):
         expected_response = PricePredictionResponse(id=1, predicted_price=250000.0)
         mock_response_data = expected_response.model_dump()
@@ -113,7 +113,7 @@ class TestHousingPriceProviderPredict:
             assert '500' in str(exc_info.value)
 
 
-class TestHousingPriceProviderPredictBatch:
+class TestHousingPricePredictBatch:
     async def test_predict_batch_returns_responses(self, client, valid_request):
         expected_responses = [
             PricePredictionResponse(id=1, predicted_price=250000.0),
@@ -138,7 +138,7 @@ class TestHousingPriceProviderPredictBatch:
             mock_post.assert_awaited_once()
 
 
-class TestHousingPriceProviderClose:
+class TestHousingPriceClose:
     async def test_aclose_calls_aclose(self, client):
         client._client.aclose = AsyncMock()
         await client.aclose()
