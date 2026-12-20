@@ -25,7 +25,7 @@ The project is organized into several main components:
 
 - `providers/`: Shared workspace library used by both `housing-price-ui` and `housing-price-orchestrator`.
     - `src/providers/view`: Common view models (price prediction request/response, batch request/response, MLFlow predictions).
-    - `src/providers/provider`: Common HTTP providers (`HousingPrice` and `MLFlowModel`).
+    - `src/providers/provider`: Common HTTP providers (`HousingPriceProvider` and `MLFlowModelProvider`).
 - `housing-price-orchestrator/`: The core service for orchestrating price predictions.
     - `src/service`: Contains the primary business logic for pricing services.
     - `src/shared`: Common code shared across the orchestrator, including:

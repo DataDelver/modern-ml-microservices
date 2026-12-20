@@ -2,7 +2,7 @@ import pytest
 import httpx
 from unittest.mock import AsyncMock, patch
 
-from providers.provider import HousingPrice
+from providers.provider import HousingPriceProvider
 from providers.view import (
     PricePredictionRequest,
     PricePredictionBatchRequest,
@@ -12,7 +12,7 @@ from providers.view import (
 
 @pytest.fixture
 def client():
-    return HousingPrice(base_url='http://test:8000')
+    return HousingPriceProvider(base_url='http://test:8000')
 
 
 @pytest.fixture
@@ -145,7 +145,7 @@ class TestHousingPriceClose:
         client._client.aclose.assert_awaited_once()
 
     async def test_async_context_manager_closes(self):
-        with patch.object(HousingPrice, 'aclose', new=AsyncMock()) as mock_aclose:
-            async with HousingPrice(base_url='http://test:8000'):
+        with patch.object(HousingPriceProvider, 'aclose', new=AsyncMock()) as mock_aclose:
+            async with HousingPriceProvider(base_url='http://test:8000'):
                 pass
             mock_aclose.assert_awaited_once()

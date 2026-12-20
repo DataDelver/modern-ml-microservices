@@ -59,12 +59,12 @@ housing-price-ui/
 └── README.md
 ```
 
-The Pydantic view models and the `HousingPrice` client is provided by the
+The Pydantic view models and the `HousingPriceProvider` client is provided by the
 shared `providers` workspace package (see [`../providers/`](../providers/)).
 
 ## Architecture
 
 - **View models** (`providers.view`) — Pydantic request/response models shared with the orchestrator
-- **Client** (`providers.provider.HousingPrice`) — Async `httpx` client for single and batch predictions
+- **Client** (`providers.provider.HousingPriceProvider`) — Async `httpx` client for single and batch predictions
 - **Config** ([settings.py](src/config/settings.py)) — Environment-based configuration via `pydantic-settings`
 - **UI** ([app.py](src/ui/app.py)) — Streamlit form organized into expandable sections (Sales, Lot, Neighborhood, Structure, Exterior, Basement, Heating, Living Space, Garage, Porch)

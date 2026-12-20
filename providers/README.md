@@ -16,9 +16,9 @@ be added alongside the housing-price ones.
     (`MLFlowPredictionsView`).
   - `providers.view.base` — shared `ViewBase`.
 - **Providers** (`providers.provider`) — HTTP clients:
-  - `providers.provider.housing_price` — `HousingPrice` (calls the
+  - `providers.provider.housing_price` — `HousingPriceProvider` (calls the
     housing-price orchestrator API).
-  - `providers.provider.mlflow_model` — `MLFlowModel`
+  - `providers.provider.mlflow_model` — `MLFlowModelProvider`
     (calls the MLFlow model server).
 - **Tests** (`providers.tests`) — unit tests mirroring the module layout:
   `test_housing_price_views.py`, `test_housing_price_client.py` and
@@ -40,7 +40,7 @@ providers = { workspace = true }
 ```
 
 Then import from the package, e.g. `from providers.view import PricePredictionRequest`
-or `from providers.provider import MLFlowModel`.
+or `from providers.provider import MLFlowModelProvider`.
 
 ## Testing
 

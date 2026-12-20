@@ -3,7 +3,7 @@ import httpx
 import pytest
 from unittest.mock import AsyncMock, MagicMock
 
-from providers.provider import MLFlowModel
+from providers.provider import MLFlowModelProvider
 from providers.view import MLFlowPredictionsView
 
 
@@ -13,7 +13,7 @@ async def test_health_success(mocker):
     # GIVEN
     mock_client = AsyncMock()
     mock_client.get.return_value = MagicMock(status_code=200)
-    provider = MLFlowModel(base_url='http://fake-url', client=mock_client)
+    provider = MLFlowModelProvider(base_url='http://fake-url', client=mock_client)
 
     # WHEN
     result = await provider.health()
@@ -29,7 +29,7 @@ async def test_health_failure(mocker):
     # GIVEN
     mock_client = AsyncMock()
     mock_client.get.side_effect = httpx.RequestError('fail')
-    provider = MLFlowModel(base_url='http://fake-url', client=mock_client)
+    provider = MLFlowModelProvider(base_url='http://fake-url', client=mock_client)
 
     # WHEN
     result = await provider.health()
@@ -44,7 +44,7 @@ async def test_predict_success(mocker):
     """Test the predict method returns MLFlowPredictionsView on success."""
     # GIVEN
     mock_client = AsyncMock()
-    provider = MLFlowModel(base_url='http://fake-url', client=mock_client)
+    provider = MLFlowModelProvider(base_url='http://fake-url', client=mock_client)
     df = pd.DataFrame([{'a': 1, 'b': 2}])
     mock_response = MagicMock()
     mock_response.json.return_value = {'predictions': [123.45]}
@@ -68,7 +68,7 @@ async def test_predict_http_error(mocker):
     """Test the predict method raises if HTTP error occurs."""
     # GIVEN
     mock_client = AsyncMock()
-    provider = MLFlowModel(base_url='http://fake-url', client=mock_client)
+    provider = MLFlowModelProvider(base_url='http://fake-url', client=mock_client)
     df = pd.DataFrame([{'a': 1, 'b': 2}])
     mock_response = MagicMock()
     mock_response.raise_for_status.side_effect = httpx.HTTPStatusError(
@@ -86,7 +86,7 @@ async def test_close(mocker):
     """Test the close method closes the underlying async client."""
     # GIVEN
     mock_client = AsyncMock()
-    provider = MLFlowModel(base_url='http://fake-url', client=mock_client)
+    provider = MLFlowModelProvider(base_url='http://fake-url', client=mock_client)
 
     # WHEN
     await provider.close()

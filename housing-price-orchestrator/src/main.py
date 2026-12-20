@@ -3,7 +3,7 @@ from contextlib import asynccontextmanager
 from fastapi import FastAPI, HTTPException, Depends, Request
 import httpx
 from service.pricing_service import PricingService
-from providers.provider.mlflow_model import MLFlowModel
+from providers.provider.mlflow_model import MLFlowModelProvider
 from shared.config.config_loader import load_config_settings
 from providers.view import PricePredictionBatchRequest, PricePredictionRequest
 from providers.view import PricePredictionBatchResponse, PricePredictionResponse
@@ -15,7 +15,7 @@ app_settings = load_config_settings(os.getenv('ENV', 'dev'))
 async def lifespan(app: FastAPI):
     # Startup: create the async HTTP client and inject services onto app.state
     client = httpx.AsyncClient()
-    app.state.model_provider = MLFlowModel(app_settings.pricing_model_url, client)
+    app.state.model_provider = MLFlowModelProvider(app_settings.pricing_model_url, client)
     app.state.pricing_service = PricingService(app.state.model_provider)
     yield
     # Shutdown: close the async HTTP client
