@@ -7,7 +7,7 @@ from providers.view.mlflow_view import MLFlowPredictionsView
 import json
 
 
-class MLFlowModelProvider:
+class MLFlowModel:
     """Provider for interacting with MLFlow models.
 
     Args:

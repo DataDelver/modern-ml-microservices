@@ -1,6 +1,6 @@
 """Common HTTP providers shared by the housing-price services."""
 
-from providers.provider.housing_price import OrchestratorClient
-from providers.provider.mlflow_model_provider import MLFlowModelProvider
+from providers.provider.housing_price import HousingPrice
+from providers.provider.mlflow_model import MLFlowModel
 
-__all__ = ['MLFlowModelProvider', 'OrchestratorClient']
+__all__ = ['MLFlowModel', 'HousingPrice']

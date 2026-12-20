@@ -16,13 +16,13 @@ be added alongside the housing-price ones.
     (`MLFlowPredictionsView`).
   - `providers.view.base` — shared `ViewBase`.
 - **Providers** (`providers.provider`) — HTTP clients:
-  - `providers.provider.housing_price` — `OrchestratorClient` (calls the
+  - `providers.provider.housing_price` — `HousingPrice` (calls the
     housing-price orchestrator API).
-  - `providers.provider.mlflow_model_provider` — `MLFlowModelProvider`
+  - `providers.provider.mlflow_model` — `MLFlowModel`
     (calls the MLFlow model server).
 - **Tests** (`providers.tests`) — unit tests mirroring the module layout:
   `test_housing_price_views.py`, `test_housing_price_client.py` and
-  `test_mlflow_model_provider.py`.
+  `test_mlflow_model.py`.
 
 To add a new domain, create `providers/view/<domain>.py` and
 `providers/provider/<domain>.py`, export them from the package `__init__.py`
@@ -40,7 +40,7 @@ providers = { workspace = true }
 ```
 
 Then import from the package, e.g. `from providers.view import PricePredictionRequest`
-or `from providers.provider import MLFlowModelProvider`.
+or `from providers.provider import MLFlowModel`.
 
 ## Testing
 

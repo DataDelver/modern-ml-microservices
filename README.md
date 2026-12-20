@@ -167,7 +167,7 @@ modern-ml-microservices/
 ├── providers/                        # Shared workspace library (view models + HTTP providers)
 │   ├── src/providers/
 │   │   ├── view/                     # Shared request/response view models
-│   │   └── provider/                 # Shared HTTP providers (OrchestratorClient, MLFlowModelProvider)
+│   │   └── provider/                 # Shared HTTP providers (HousingPrice, MLFlowModel)
 │   └── tests/
 ├── housing-price-ui/                 # Streamlit web UI service
 │   ├── src/

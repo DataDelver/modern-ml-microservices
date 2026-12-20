@@ -107,7 +107,7 @@ class TestPredictPrice:
         request = build_prediction_request(samples[0]['data'], request_id=samples[0]['id'])
         expected = PricePredictionResponse(id=samples[0]['id'], predicted_price=250000.0)
 
-        with patch('ui.app.OrchestratorClient') as mock_client_cls:
+        with patch('ui.app.HousingPrice') as mock_client_cls:
             mock_client = mock_client_cls.return_value
             mock_client.__aenter__.return_value = mock_client
             mock_client.predict = AsyncMock(return_value=expected)

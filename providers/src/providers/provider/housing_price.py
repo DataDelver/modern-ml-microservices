@@ -8,13 +8,13 @@ from providers.view.housing_price import (
 )
 
 
-class OrchestratorClient:
+class HousingPrice:
     """Asynchronous HTTP client for communicating with the housing price orchestrator."""
 
     def __init__(self, base_url: str = 'http://localhost:8000'):
         self._client = httpx.AsyncClient(base_url=base_url, timeout=30.0)
 
-    async def __aenter__(self) -> 'OrchestratorClient':
+    async def __aenter__(self) -> 'HousingPrice':
         """Support use as an async context manager."""
         return self
 

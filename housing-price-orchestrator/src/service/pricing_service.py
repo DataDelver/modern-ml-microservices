@@ -1,11 +1,11 @@
-from providers.provider.mlflow_model_provider import MLFlowModelProvider
+from providers.provider.mlflow_model import MLFlowModel
 from providers.view import PricePredictionRequest, PricePredictionBatchRequest
 from shared.dto.price_prediction import PricePrediction
 import pandas as pd
 
 
 class PricingService:
-    def __init__(self, pricing_model_provider: MLFlowModelProvider):
+    def __init__(self, pricing_model_provider: MLFlowModel):
         self.pricing_model_provider = pricing_model_provider
 
     async def predict_price(self, price_prediction_request: PricePredictionRequest) -> PricePrediction:
